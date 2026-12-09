@@ -1,0 +1,58 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Message;    // 追加
+
+use Illuminate\Http\Request;
+
+class MessagesController extends Controller
+{
+    // getでmessages/にアクセスされた場合の「一覧表示処理」
+    public function index()
+    {
+        $messages = Message::all();         // 追加
+
+        // メッセージ一覧ビューでそれを表示
+        return view('messages.index', [     // 追加
+            'messages' => $messages,        // 追加
+        ]);                                 // 追加
+
+    }
+
+    // getでmessages/createにアクセスされた場合の「新規登録画面表示処理」
+    public function create()
+    {
+        //
+    }
+
+    // postでmessages/にアクセスされた場合の「新規登録処理」
+    public function store(Request $request)
+    {
+        //
+    }
+
+    // getでmessages/（任意のid）にアクセスされた場合の「取得表示処理」
+    public function show(string $id)
+    {
+        //
+    }
+
+    // getでmessages/（任意のid）/editにアクセスされた場合の「更新画面表示処理」
+    public function edit(string $id)
+    {
+        //
+    }
+
+    // putまたはpatchでmessages/（任意のid）にアクセスされた場合の「更新処理」
+    public function update(Request $request, string $id)
+    {
+        //
+    }
+
+    // deleteでmessages/（任意のid）にアクセスされた場合の「削除処理」
+    public function destroy(string $id)
+    {
+        //
+    }
+}
