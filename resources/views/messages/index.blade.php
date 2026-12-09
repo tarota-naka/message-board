@@ -25,4 +25,7 @@
         </table>
     @endif
 
+        {{-- メッセージ作成ページへのリンク --}}    {{-- 追加 --}}
+    <a class="btn btn-neutral" href="{{ route('messages.create') }}">新規メッセージの投稿</a>    {{-- 追加 --}}
+
 @endsection
