@@ -30,18 +30,29 @@ class MessagesController extends Controller
             'message' => $message,
         ]);
     }
-    }
 
     // postでmessages/にアクセスされた場合の「新規登録処理」
     public function store(Request $request)
     {
-        //
+        // メッセージを作成
+        $message = new Message;
+        $message->content = $request->content;
+        $message->save();
+
+        // トップページへリダイレクトさせる
+        return redirect('/');
     }
 
     // getでmessages/（任意のid）にアクセスされた場合の「取得表示処理」
     public function show(string $id)
     {
-        //
+        // idの値でメッセージを検索して取得
+        $message = Message::findOrFail($id);
+
+        // メッセージ詳細ビューでそれを表示
+        return view('messages.show', [
+            'message' => $message,
+        ]);
     }
 
     // getでmessages/（任意のid）/editにアクセスされた場合の「更新画面表示処理」
