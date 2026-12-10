@@ -18,4 +18,7 @@
     </tr>
 </table>
 
+{{-- メッセージ編集ページへのリンク --}}
+<a class="btn btn-neutral btn-outline" href="{{ route('messages.edit', $message->id) }}">このメッセージを編集</a>
+
 @endsection
