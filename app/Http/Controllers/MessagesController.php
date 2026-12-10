@@ -58,7 +58,7 @@ class MessagesController extends Controller
     // getでmessages/（任意のid）/editにアクセスされた場合の「更新画面表示処理」
     public function edit(string $id)
     {
-                // idの値でメッセージを検索して取得
+        // idの値でメッセージを検索して取得
         $message = Message::findOrFail($id);
 
         // メッセージ編集ビューでそれを表示
@@ -70,7 +70,14 @@ class MessagesController extends Controller
     // putまたはpatchでmessages/（任意のid）にアクセスされた場合の「更新処理」
     public function update(Request $request, string $id)
     {
-        //
+        // idの値でメッセージを検索して取得
+        $message = Message::findOrFail($id);
+        // メッセージを更新
+        $message->content = $request->content;
+        $message->save();
+
+        // トップページへリダイレクトさせる
+        return redirect('/');
     }
 
     // deleteでmessages/（任意のid）にアクセスされた場合の「削除処理」
